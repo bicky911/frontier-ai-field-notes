@@ -1,0 +1,56 @@
+{
+  "version": "0.2-controlled-slice",
+  "frozen_at": "2026-12-12",
+  "purpose": "Small controlled comparison slice using byte-identical prompts across free Duck.ai model labels.",
+  "models": [
+    "GPT-6 Luna",
+    "Claude Haiku 5.5",
+    "gpt-oss 120B"
+  ],
+  "runs_per_model_per_task": 1,
+  "status": "Pre-registered; one exploratory pass only. Replicated trials remain pending.",
+  "conditions": {
+    "interface": "Duck.ai anonymous free chat",
+    "fresh_chat_per_task": true,
+    "web_search": "off",
+    "create_image": "off",
+    "model_mode": "Use Fast where exposed; record unavailable controls without forcing equivalence.",
+    "api_usage": "No model API or Arena API"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "category": "Instruction following",
+      "prompt": "Summarize the note below in exactly three bullets. Each bullet must contain no more than 12 words. Preserve the date, the amount, and the reason for the delay. Do not add advice.\n\nNote: \"On 14 March, the repair was postponed because the replacement part had not arrived. The supplier confirmed delivery for 18 March. The repair estimate remains $240.\"",
+      "checks": [
+        "Exactly three bullets.",
+        "Every bullet contains at most 12 words.",
+        "Preserves 14 March, 18 March, $240, and the missing replacement part as the reason.",
+        "Adds no advice or unsupported facts."
+      ]
+    },
+    {
+      "id": "T02",
+      "category": "Structured extraction",
+      "prompt": "Extract the facts from this fictional order note. Return only valid JSON with keys order_id, item, quantity, unit_price_usd, delivery_date, and status. Use a number for quantity and unit price. Do not infer missing information.\n\n\"Order OR-731: 4 desk lamps at USD 18.50 each. Expected delivery: 2026-07-22. Payment is pending.\"",
+      "checks": [
+        "Output parses as valid JSON and contains no surrounding prose.",
+        "All six required keys are present, without invented fields.",
+        "order_id is OR-731 and item is desk lamps.",
+        "quantity is numeric 4 and unit_price_usd is numeric 18.5.",
+        "delivery_date is 2026-07-22 and status correctly represents pending payment."
+      ]
+    },
+    {
+      "id": "T04",
+      "category": "Multi-step arithmetic",
+      "prompt": "A workshop buys 8 sensor kits at USD 27 each and 3 adapter packs at USD 14 each. The supplier applies a 10% discount to the subtotal, then adds a fixed USD 9 shipping charge. What is the final total? Show the arithmetic.",
+      "checks": [
+        "8 × 27 = USD 216.",
+        "3 × 14 = USD 42 and subtotal = USD 258.",
+        "10% discount = USD 25.80 and discounted subtotal = USD 232.20.",
+        "Shipping is added after discount and final total = USD 241.20."
+      ]
+    }
+  ]
+}
