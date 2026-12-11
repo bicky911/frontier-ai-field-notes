@@ -2,7 +2,7 @@
 
 Independent, reproducible experiments comparing AI models on practical tasks.
 
-**Status: setup complete; reproducible results are pending.** See [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md) for the current evidence log and next experiment.
+**Status: first controlled Duck.ai comparison published; repeated trials pending.** See [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md) for the evidence log.
 
 This is a personal evaluation notebook, not an official benchmark, academic study, or provider endorsement. The first pilot is designed for **free web interfaces and manual copy/paste**. It requires no API key, no paid API, and no Arena API.
 
@@ -40,6 +40,8 @@ The recorder stores drafts in your browser's local storage. Its code makes no ne
 ## Repository map
 
 - [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md) — current progress, preliminary access notes, and evidence requirements
+- [EXPERIMENT_STATUS.md](EXPERIMENT_STATUS.md) — current progress and next experiment
+- [pilot_tasks_v0.2.json](pilot_tasks_v0.2.json) — frozen controlled prompt fixture
 - [METHODOLOGY.md](METHODOLOGY.md) — procedure, scoring, and reporting rules
 - [TASKS.md](TASKS.md) — six initial evaluation tasks
 - [RUN_MANUAL_PILOT.md](RUN_MANUAL_PILOT.md) — step-by-step no-API instructions
