@@ -1,6 +1,4 @@
-__pycache__/
-*.pyc
-model_catalogue.json
-runs/
-.env
-.env.*
+# Local manual experiment exports (may contain raw provider responses)
+manual-results*.json
+manual-results*.jsonl
+*.local.json
