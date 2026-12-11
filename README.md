@@ -4,7 +4,7 @@ Independent, reproducible experiments comparing AI models on practical tasks.
 
 **Status: project setup. No benchmark results have been published yet.**
 
-This repository is a personal evaluation notebook, not an official benchmark, academic study, or provider endorsement. Its purpose is to make model comparisons inspectable: readers should be able to see the exact task, model identifier, settings, scoring criteria, observations, and limitations.
+This is a personal evaluation notebook, not an official benchmark, academic study, or provider endorsement. The first pilot is designed for **free web interfaces and manual copy/paste**. It requires no API key, no paid API, and no Arena API.
 
 ## What I evaluate
 
@@ -12,49 +12,48 @@ This repository is a personal evaluation notebook, not an official benchmark, ac
 - Reasoning and multi-step problem solving
 - Coding, debugging, and test-driven repair
 - Structured output and information extraction
-- Tool use, when the same tools are available to each model
-- Multimodal tasks, in separate reports when capabilities differ
+- Retrieval and attention to detail
+- Safe handling of ambiguous requests
+
+## Start here — no API required
+
+1. Read [RUN_MANUAL_PILOT.md](RUN_MANUAL_PILOT.md).
+2. Open [manual-pilot.html](manual-pilot.html) in a desktop browser.
+3. Choose a provider, enter the exact model label shown in its chat interface, and copy each task prompt.
+4. Paste the prompt into a **new chat** on the provider's free web interface.
+5. Paste the full response back into the local recorder and score the visible checks.
+6. Export your results as JSON and keep them locally. No responses are automatically sent anywhere.
+
+The recorder stores drafts in your browser's local storage. Its code makes no network requests and does not require an account or API key.
 
 ## Evaluation principles
 
-1. **Same task, comparable conditions.** Use the same task text and equivalent settings. Explain unavoidable differences.
-2. **Identify the model precisely.** Record the provider, exact model/API identifier, date, and relevant version information. Do not rely on marketing names alone.
-3. **Publish the method.** Include prompts, fixtures, scoring rules, run count, and relevant configuration.
-4. **Separate observation from interpretation.** Report raw outcomes before drawing conclusions.
-5. **Repeat stochastic tasks.** Aim for three independent runs when practical; disclose a smaller sample.
-6. **Count failures.** Record refusals, timeouts, malformed output, tool errors, and incomplete responses. Do not silently discard them.
-7. **Respect provider terms and privacy.** Never publish secrets, personal data, confidential preview outputs, or material that the provider prohibits redistributing.
-8. **Do not invent scores.** Empty result tables mean no test has been run.
+1. **Same task, comparable conditions.** Use the same task text and equivalent settings. Explain unavoidable interface differences.
+2. **Identify the model honestly.** Record the exact model label shown by the provider. If the interface does not disclose it, write "not disclosed"; do not guess.
+3. **Publish the method.** Include prompts, task-set version, run count, and scoring rules.
+4. **Separate model from product.** A free chat interface may add system prompts, tools, memory, routing, or changing model versions. Results describe that product experience, not a pure model-only test.
+5. **Repeat when practical.** Aim for three independent runs; disclose a single-run pilot.
+6. **Count failures.** Record refusals, errors, incomplete responses, and timeouts.
+7. **Respect terms and privacy.** Do not publish confidential preview outputs, personal data, or material that providers prohibit redistributing.
+8. **Do not invent scores.** No result is a benchmark result until tests are actually run.
 
 ## Repository map
 
 - [METHODOLOGY.md](METHODOLOGY.md) — procedure, scoring, and reporting rules
-- [TASKS.md](TASKS.md) — initial task set and evaluation checks
-- [templates/REPORT_TEMPLATE.md](templates/REPORT_TEMPLATE.md) — copy for each experiment
+- [TASKS.md](TASKS.md) — six initial evaluation tasks
+- [RUN_MANUAL_PILOT.md](RUN_MANUAL_PILOT.md) — step-by-step no-API instructions
+- [manual-pilot.html](manual-pilot.html) — local copy/paste recorder
+- [templates/REPORT_TEMPLATE.md](templates/REPORT_TEMPLATE.md) — reusable report template
 - [results/README.md](results/README.md) — published reports
-
-## How to read a report
-
-Each report should state:
-- Experiment ID and date
-- Provider and exact model identifier
-- Interface/API and settings
-- Task-set version and prompt text
-- Number of runs and failures
-- Per-task scores and supporting evidence
-- Latency and token/cost data when available
-- Limitations and reproducibility notes
-
-A result is a measurement under the reported conditions, not a universal ranking of model intelligence.
 
 ## First planned experiment
 
-The first experiment will use a small, fixed text-only task set to compare instruction adherence, structured extraction, long-context retrieval, reasoning, and code debugging. Model selection will depend on currently accessible models, terms of use, and transparent pricing.
+A small text-only comparison across three publicly accessible free chat interfaces, subject to availability and the model labels visible at the time of testing. The exact providers and models will be recorded before results are interpreted.
 
-No model has been tested for this repository yet.
+**No model has been tested for this repository yet.**
 
 ## About
 
 Maintained by [Bicky](https://github.com/bicky911), an independent software developer and AI experimenter.
 
-The project is independent and is not affiliated with or endorsed by OpenAI, Anthropic, Google, Arena, or any other model provider.
+This project is independent and is not affiliated with or endorsed by OpenAI, Anthropic, Google, Arena, or any other model provider.
