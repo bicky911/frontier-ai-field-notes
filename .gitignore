@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+model_catalogue.json
+runs/
+.env
+.env.*
