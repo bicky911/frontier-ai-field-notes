@@ -20,7 +20,7 @@ An earlier exploratory session confirmed that Duck.ai could be used without sign
 - Claude Haiku 5.5
 - gpt-oss 120B
 
-The session produced qualitative observations for GPT-6 Luna and Claude Haiku 5.5. However, the complete raw responses, per-criterion scores, and a complete record for gpt-oss 120B are not preserved in this repository. Those observations are therefore **not published as benchmark results** and are not used to declare a winner.
+The exploratory session ran the six-task set against all three displayed model labels: GPT-6 Luna, Claude Haiku 5.5, and gpt-oss 120B. We discussed qualitative observations from those runs. However, the full raw responses and a complete per-criterion scoring record were not preserved in this repository. The tests did happen, but the surviving record is insufficient for an independently reproducible score table. They are therefore documented as an exploratory pilot, **not published as benchmark results**, and are not used to declare a winner.
 
 This distinction is intentional: incomplete notes are not reproducible evidence.
 
