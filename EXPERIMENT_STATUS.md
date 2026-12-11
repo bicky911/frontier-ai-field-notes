@@ -2,51 +2,61 @@
 
 **Last reviewed:** 2026-12-12  
 **Repository:** [bicky911/frontier-ai-field-notes](https://github.com/bicky911/frontier-ai-field-notes)  
-**Status:** Exploratory Duck.ai pilot published; controlled reproducible comparison remains pending.
+**Status:** First controlled Duck.ai comparison published; repeated trials and broader task coverage remain pending.
 
 ## What is in place
 
 - Public project description and evaluation principles.
 - Six draft tasks covering instruction following, structured extraction, retrieval, arithmetic, debugging, and ambiguity handling.
-- A documented manual evaluation protocol.
+- A documented manual evaluation methodology.
 - A local, no-network HTML recorder with JSON export.
-- A report template and a results index.
-- A published exploratory Duck.ai report with captured transcripts and limitations.
+- A frozen three-task prompt fixture, [pilot_tasks_v0.2.json](pilot_tasks_v0.2.json).
+- A results index with both an exploratory pilot and a controlled comparison.
 
-## Latest exploratory pilot
+## Controlled comparison — prompt set v0.2
 
-On 2026-12-12, the six practical task scenarios were run in fresh anonymous Duck.ai chats using the displayed labels GPT-6 Luna, Claude Haiku 5.5, and gpt-oss 120B. Search and image tools were disabled where those controls were available.
+On 2026-12-12, three frozen prompts (T01, T02 and T04) were submitted unchanged to three displayed Duck.ai model labels: GPT-6 Luna, Claude Haiku 5.5, and gpt-oss 120B.
 
-The captured outputs and observations are published in [results/duck-ai-exploratory-pilot-2026-12-12.md](results/duck-ai-exploratory-pilot-2026-12-12.md).
+All nine runs completed in fresh chats. Web Search and Create Image were off. GPT-6 Luna and Claude Haiku 5.5 used Fast mode; gpt-oss 120B had no equivalent mode toggle.
 
-This report is explicitly **exploratory, not a controlled comparative benchmark**:
-- Prompt wording was shortened or rephrased between model sessions, so inputs were not byte-identical.
-- The exact gpt-oss 120B outputs for T02 and T03 were not captured.
-- Only one run per model/task was performed.
-- The report makes no overall winner claim or comparative score table.
+The full raw answers, criterion-level scores, interface differences, and limitations are published in [results/duck-ai-controlled-comparison-v0.2-2026-12-12.md](results/duck-ai-controlled-comparison-v0.2-2026-12-12.md).
 
-The earlier exploratory work is also acknowledged: Duck.ai had previously been used anonymously to test these same three model labels, but its full raw answers and per-check scoring had not been retained in the repository.
+First-pass scores:
+- GPT-6 Luna: 24/26 (92.3%); missed the T01 word-count limit.
+- Claude Haiku 5.5: 26/26 (100%).
+- gpt-oss 120B: 26/26 (100%).
+
+These are scores from one run per task/model over a narrow three-task slice. They do **not** establish a general model ranking or reliability rate.
+
+## Earlier exploratory six-task pilot
+
+The earlier six-task exploration is documented in [results/duck-ai-exploratory-pilot-2026-12-12.md](results/duck-ai-exploratory-pilot-2026-12-12.md). It covered instruction following, JSON extraction, retrieval, arithmetic, coding, and ambiguity handling. Inputs were not byte-identical across model sessions and two gpt-oss responses were not fully captured, so it remains exploratory rather than controlled evidence.
 
 ## Next experiment
 
-The next publishable comparison should:
-
-1. Freeze one exact task prompt file and send byte-identical prompts to every model.
-2. Verify and record the exact model label and visible settings before each run.
-3. Start a fresh chat for each task and model.
-4. Preserve each complete answer immediately after generation.
-5. Score each predefined criterion with an evidence note.
-6. Repeat runs where access limits permit and report all failures, refusals, and capture gaps.
+1. Repeat the frozen v0.2 prompts in independent fresh chats to estimate run-to-run consistency.
+2. Keep identical prompts and visible settings wherever the interface permits; disclose the gpt-oss mode difference.
+3. Expand the controlled fixture to retrieval, coding, and ambiguity-handling tasks.
+4. Preserve every complete answer and score each predefined criterion with an evidence note.
+5. Report access failures, refusals, rate limits, and capture gaps. Do not claim a winner from a tiny sample.
 
 ## Hard constraints
 
 - No Arena API.
-- No API keys or paid model/API calls.
+- No model API keys or paid model/API calls.
 - No Arena credits.
 - No invented model identities, responses, scores, or benchmark claims.
 - No confidential preview material or personal data in public results.
 
-**Cost note:** Duck.ai was used through its free consumer interface. Automated browser collection was separately metered by the automation service; the exploratory collection consumed approximately USD 2.11 from its existing wallet. This is separate from model inference/API usage.
+## Cost disclosure
+
+Duck.ai itself was used through its free anonymous interface. Browser automation was separately metered:
+- Earlier exploratory six-task collection: approximately USD 2.112.
+- Controlled v0.2 collection: USD 0.992.
+- Total recorded automation spend across those collections: approximately USD 3.104.
+- Remaining TinyFish wallet balance after the controlled collection: USD 0.224; automatic reload is off.
+
+These are collection/automation costs, not model inference or API charges.
 
 ## Interpretation
 
