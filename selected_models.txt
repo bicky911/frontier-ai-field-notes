@@ -1,3 +1,0 @@
-# After we inspect your available model catalogue, place exactly three direct model IDs below.
-# Keep one model ID per line. Do not use the coding-router-preview router.
-# This file is intentionally unselected until pricing and availability have been checked.
