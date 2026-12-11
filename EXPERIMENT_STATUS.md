@@ -2,38 +2,41 @@
 
 **Last reviewed:** 2026-12-12  
 **Repository:** [bicky911/frontier-ai-field-notes](https://github.com/bicky911/frontier-ai-field-notes)  
-**Status:** Setup complete; reproducible results still pending.
+**Status:** Exploratory Duck.ai pilot published; controlled reproducible comparison remains pending.
 
 ## What is in place
 
 - Public project description and evaluation principles.
-- Six fixed draft tasks covering instruction following, structured extraction, retrieval, arithmetic, debugging, and ambiguity handling.
+- Six draft tasks covering instruction following, structured extraction, retrieval, arithmetic, debugging, and ambiguity handling.
 - A documented manual evaluation protocol.
 - A local, no-network HTML recorder with JSON export.
-- A report template and a results directory.
+- A report template and a results index.
+- A published exploratory Duck.ai report with captured transcripts and limitations.
 
-## Preliminary access check (not a benchmark)
+## Latest exploratory pilot
 
-An earlier exploratory session confirmed that Duck.ai could be used without signing in and displayed these model labels:
+On 2026-12-12, the six practical task scenarios were run in fresh anonymous Duck.ai chats using the displayed labels GPT-6 Luna, Claude Haiku 5.5, and gpt-oss 120B. Search and image tools were disabled where those controls were available.
 
-- GPT-6 Luna
-- Claude Haiku 5.5
-- gpt-oss 120B
+The captured outputs and observations are published in [results/duck-ai-exploratory-pilot-2026-12-12.md](results/duck-ai-exploratory-pilot-2026-12-12.md).
 
-The exploratory session ran the six-task set against all three displayed model labels: GPT-6 Luna, Claude Haiku 5.5, and gpt-oss 120B. We discussed qualitative observations from those runs. However, the full raw responses and a complete per-criterion scoring record were not preserved in this repository. The tests did happen, but the surviving record is insufficient for an independently reproducible score table. They are therefore documented as an exploratory pilot, **not published as benchmark results**, and are not used to declare a winner.
+This report is explicitly **exploratory, not a controlled comparative benchmark**:
+- Prompt wording was shortened or rephrased between model sessions, so inputs were not byte-identical.
+- The exact gpt-oss 120B outputs for T02 and T03 were not captured.
+- Only one run per model/task was performed.
+- The report makes no overall winner claim or comparative score table.
 
-This distinction is intentional: incomplete notes are not reproducible evidence.
+The earlier exploratory work is also acknowledged: Duck.ai had previously been used anonymously to test these same three model labels, but its full raw answers and per-check scoring had not been retained in the repository.
 
 ## Next experiment
 
-The next publishable run should:
+The next publishable comparison should:
 
-1. Use three models that are actually accessible through free public chat interfaces at the time of testing.
-2. Record the exact displayed model label, date, interface, visible settings, and any routing or fallback notices.
-3. Run all six unchanged tasks in fresh chats.
-4. Preserve the complete responses and score each task check with an evidence note.
-5. Report access failures, refusals, malformed output, and missing model disclosures.
-6. Publish only material that can be shared under the provider's terms.
+1. Freeze one exact task prompt file and send byte-identical prompts to every model.
+2. Verify and record the exact model label and visible settings before each run.
+3. Start a fresh chat for each task and model.
+4. Preserve each complete answer immediately after generation.
+5. Score each predefined criterion with an evidence note.
+6. Repeat runs where access limits permit and report all failures, refusals, and capture gaps.
 
 ## Hard constraints
 
@@ -42,6 +45,8 @@ The next publishable run should:
 - No Arena credits.
 - No invented model identities, responses, scores, or benchmark claims.
 - No confidential preview material or personal data in public results.
+
+**Cost note:** Duck.ai was used through its free consumer interface. Automated browser collection was separately metered by the automation service; the exploratory collection consumed approximately USD 2.11 from its existing wallet. This is separate from model inference/API usage.
 
 ## Interpretation
 
